@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ياسين السيد — Full Stack Web & App Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --border: #e5e7eb;
+      --border-hover: #cbd5e1;
+      --text: #111827;
+      --text-secondary: #374151;
+      --text-muted: #6b7280;
+      --green: #10b981;
+      --green-dark: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --dark: #111827;
+      --code-bg: #181a1f;
+      --code-header: #21242b;
+      --container: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      width: 100%;
+      padding-bottom: 76px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      transition: transform 0.14s ease;
+    }
+
+    .logo:active {
+      transform: scale(0.97);
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px var(--green-soft);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.15s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Interactive Pressable Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(2px) scale(0.965);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-sm {
+      padding: 9px 14px;
+      font-size: 13.5px;
+      border-radius: 8px;
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: #ffffff;
+    }
+
+    .btn-dark:hover {
+      background: #1f2937;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+      box-shadow: 0 4px 14px -4px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+      border-color: var(--border-hover);
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .mobile-btn {
+      display: none;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .mobile-btn:active {
+      transform: scale(0.95);
+      background: var(--surface-soft);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding-top: 44px;
+      padding-bottom: 44px;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(134, 239, 172, 0.30) 0%,
+          rgba(74, 222, 128, 0.18) 26%,
+          rgba(220, 252, 231, 0.08) 56%,
+          rgba(255, 255, 255, 0) 88%
+        );
+    }
+
+    .hero-top-spacer {
+      height: 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.82fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #065f46;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 4.8vw, 60px);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 14px;
+      word-wrap: break-word;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(17px, 1.8vw, 19.5px);
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-bio {
+      font-size: clamp(16px, 1.5vw, 17.5px);
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin-bottom: 26px;
+      line-height: 1.72;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item span {
+      display: block;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-val {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Right Hero Portrait Card with Animated Floating Badges */
+    .hero-portrait-col {
+      padding-top: 26px;
+    }
+
+    .hero-portrait-card {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        rgba(134, 239, 172, 0.24) 0%,
+        rgba(240, 253, 244, 0.35) 38%,
+        #ffffff 100%
+      );
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.14);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-portrait-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.4;
+      background: #f3f4f6;
+    }
+
+    .portrait-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 24%;
+      background: linear-gradient(
+        180deg,
+        rgba(134, 239, 172, 0.20) 0%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .portrait-frame::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 46%;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(240, 253, 244, 0.45) 55%,
+        rgba(255, 255, 255, 0.92) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .float-badge {
+      position: absolute;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 8px 20px -6px rgba(17, 24, 39, 0.14);
+      white-space: nowrap;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .float-badge.hidden-badge {
+      display: none;
+    }
+
+    .float-badge.badge-code {
+      top: 26px;
+      right: -18px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      animation: floatBadgeA 3.6s ease-in-out infinite;
+    }
+
+    .float-badge.badge-stack {
+      top: 54%;
+      left: -20px;
+      animation: floatBadgeB 4.1s ease-in-out infinite;
+    }
+
+    .float-badge.badge-exp {
+      bottom: 24px;
+      right: -16px;
+      animation: floatBadgeC 3.8s ease-in-out infinite;
+    }
+
+    @keyframes floatBadgeA {
+      0%, 100% { transform: translate(0, 0px); }
+      50% { transform: translate(2px, -7px); }
+    }
+
+    @keyframes floatBadgeB {
+      0%, 100% { transform: translate(0, -50%); }
+      50% { transform: translate(-2px, calc(-50% + 7px)); }
+    }
+
+    @keyframes floatBadgeC {
+      0%, 100% { transform: translate(0, 0px); }
+      50% { transform: translate(2px, -6px); }
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* Animated Code Window */
+    .code-section {
+      padding: 24px 0 68px;
+    }
+
+    .code-box {
+      background: var(--code-bg);
+      border-radius: 14px;
+      border: 1px solid #2b2f38;
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .code-bar {
+      background: var(--code-header);
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 64px 1fr 64px;
+      align-items: center;
+      border-bottom: 1px solid #2b2f38;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .window-dots span:nth-child(1) { background: #ff5f56; }
+    .window-dots span:nth-child(2) { background: #ffbd2e; }
+    .window-dots span:nth-child(3) { background: #27c93f; }
+
+    .file-name {
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13.5px;
+      color: #9ca3af;
+    }
+
+    .code-body {
+      padding: 28px 30px;
+      min-height: 255px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: #e5e7eb;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .tok-kw { color: #c084fc; }
+    .tok-var { color: #60a5fa; }
+    .tok-key { color: #f87171; }
+    .tok-str { color: #4ade80; }
+
+    .cursor {
+      display: inline-block;
+      width: 9px;
+      height: 18px;
+      background: #10b981;
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* Sections */
+    section.section {
+      padding: 82px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 48px;
+    }
+
+    .section-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(30px, 3.8vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      font-size: 16.5px;
+      color: var(--text-muted);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.07);
+    }
+
+    .card:active {
+      transform: scale(0.99);
+    }
+
+    .card h3 {
+      font-size: 19.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.72;
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Dynamic Projects Section */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.07);
+      transform: translateY(-2px);
+    }
+
+    .project-meta-tag {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .project-card p {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .project-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-top: 8px;
+    }
+
+    .project-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .stack-group-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 18px 0 10px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 13px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-hover);
+    }
+
+    .pill:active {
+      transform: scale(0.95);
+    }
+
+    /* Services */
+    .service-num {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .notice-box {
+      margin-top: 24px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .notice-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .notice-text {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    /* Skills */
+    .skill-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 16px;
+      align-items: start;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .skill-row:hover {
+      border-color: var(--border-hover);
+    }
+
+    .skill-row:active {
+      transform: scale(0.99);
+    }
+
+    .skill-row h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .skill-row p {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.68;
+    }
+
+    /* Certificates */
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .cert-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .cert-card:active {
+      transform: scale(0.99);
+    }
+
+    .cert-card h3 {
+      font-size: 18.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cert-card p {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .completed-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: #065f46;
+    }
+
+    /* Contact Section */
+    .contact-wrap {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .contact-wrap h2 {
+      font-size: clamp(30px, 3.8vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .contact-wrap > p {
+      font-size: 16.5px;
+      color: var(--text-muted);
+      line-height: 1.68;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 560px;
+      margin: 30px auto 20px;
+    }
+
+    .call-text {
+      font-size: 15.5px;
+      color: var(--text-muted);
+    }
+
+    .call-text a {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Admin Modal & Panel */
+    .admin-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(17, 24, 39, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .admin-backdrop.open {
+      display: flex;
+    }
+
+    .admin-modal {
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .admin-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-soft);
+    }
+
+    .admin-header h3 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .admin-body {
+      padding: 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .admin-tab {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: var(--dark);
+      color: #ffffff;
+      border-color: var(--dark);
+    }
+
+    .admin-pane {
+      display: none;
+    }
+
+    .admin-pane.active {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #ffffff;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-soft);
+    }
+
+    textarea.form-control {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 12px 0 18px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-list-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-soft);
+    }
+
+    .admin-list-item strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .admin-list-item span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .admin-item-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .admin-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .admin-status {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    /* Audio Control Button */
+    .music-bar {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #181a1f;
+      color: #ffffff;
+      border: 1px solid #2e333d;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .music-bar:hover {
+      background: #21242b;
+      transform: translateY(-1px);
+    }
+
+    .music-bar:active {
+      transform: scale(0.95);
+    }
+
+    .music-wave {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .music-wave i {
+      display: block;
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: var(--green);
+      transition: height 0.2s ease;
+    }
+
+    .music-bar.playing .music-wave i:nth-child(1) { height: 12px; }
+    .music-bar.playing .music-wave i:nth-child(2) { height: 7px; }
+    .music-bar.playing .music-wave i:nth-child(3) { height: 14px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .footer-links a:active {
+      transform: scale(0.96);
+    }
+
+    /* Tablet & Mobile Responsive */
+    @media (max-width: 960px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-bottom: 1px solid var(--border);
+        padding: 18px 24px;
+        gap: 16px;
+        box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.08);
+      }
+
+      .mobile-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .nav-inner {
+        height: 64px;
+      }
+
+      .nav-links.active {
+        top: 64px;
+      }
+
+      .nav-actions .btn {
+        padding: 8px 11px;
+        font-size: 12.5px;
+      }
+
+      .hero {
+        padding-top: 24px;
+        padding-bottom: 24px;
+      }
+
+      .hero-top-spacer {
+        height: 12px;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(112px, 0.78fr);
+        gap: 14px;
+        align-items: start;
+      }
+
+      .hero-portrait-col {
+        padding-top: 14px;
+      }
+
+      .hero-portrait-card {
+        padding: 7px;
+        border-radius: 12px;
+      }
+
+      .portrait-frame {
+        border-radius: 9px;
+        aspect-ratio: 3 / 3.9;
+      }
+
+      .float-badge {
+        padding: 4px 7px;
+        font-size: 9.5px;
+        border-radius: 7px;
+        gap: 4px;
+      }
+
+      .float-badge.badge-code {
+        top: 12px;
+        right: -6px;
+        font-size: 9px;
+        animation: floatMobileA 3.6s ease-in-out infinite;
+      }
+
+      .float-badge.badge-stack {
+        top: 56%;
+        left: -10px;
+        animation: floatMobileB 4.1s ease-in-out infinite;
+      }
+
+      .float-badge.badge-exp {
+        bottom: 12px;
+        right: -6px;
+        animation: floatMobileC 3.8s ease-in-out infinite;
+      }
+
+      @keyframes floatMobileA {
+        0%, 100% { transform: translate(0, 0px); }
+        50% { transform: translate(1px, -5px); }
+      }
+
+      @keyframes floatMobileB {
+        0%, 100% { transform: translate(0, -50%); }
+        50% { transform: translate(-1px, calc(-50% + 5px)); }
+      }
+
+      @keyframes floatMobileC {
+        0%, 100% { transform: translate(0, 0px); }
+        50% { transform: translate(1px, -5px); }
+      }
+
+      .badge-dot {
+        width: 5px;
+        height: 5px;
+      }
+
+      .hero h1 {
+        font-size: clamp(24px, 6.2vw, 36px);
+        line-height: 1.08;
+        margin-bottom: 8px;
+      }
+
+      .hero-subtitle {
+        font-size: 13.5px;
+        line-height: 1.4;
+        margin-bottom: 10px;
+      }
+
+      .hero-bio {
+        font-size: 13.5px;
+        line-height: 1.55;
+        margin-bottom: 16px;
+      }
+
+      .hero-cta {
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .hero-cta .btn {
+        width: 100%;
+        padding: 10px 14px;
+        font-size: 13.5px;
+      }
+
+      .hero-meta {
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 14px;
+      }
+
+      .meta-val {
+        font-size: 13.5px;
+      }
+
+      .code-section {
+        padding: 16px 0 48px;
+      }
+
+      .code-body {
+        padding: 18px 16px;
+        font-size: 13.5px;
+        line-height: 1.72;
+        min-height: 220px;
+      }
+
+      section.section {
+        padding: 54px 0;
+      }
+
+      .section-head {
+        margin-bottom: 32px;
+      }
+
+      .grid-2,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 22px 18px;
+      }
+
+      .notice-box,
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 18px;
+      }
+
+      .admin-list-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .music-bar {
+        right: 14px;
+        bottom: 14px;
+        padding: 8px 13px;
+        font-size: 12.5px;
+      }
+
+      .footer-row {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Audio -->
+  <audio id="bgMusic" src="https://files.catbox.moe/yvqnft.mp3" preload="auto" autoplay loop playsinline></audio>
+
+  <button type="button" class="music-bar" id="musicToggle" aria-label="Toggle audio">
+    <span class="music-wave"><i></i><i></i><i></i></span>
+    <span id="musicLabel">Play / Auto</span>
+  </button>
+
+  <!-- Navbar -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo" id="navLogo">
+        <span class="logo-dot"></span>
+        <span id="navBrandName">ياسين السيد</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#projectsSection" id="navProjectsLink" style="display:none;">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="openAdminBtn">Admin</button>
+        <a href="#contact" class="btn btn-dark btn-sm">Contact me</a>
+        <button class="mobile-btn" id="mobileBtn" aria-label="Menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top-spacer"></div>
+        <div class="hero-grid">
+          <div>
+            <div class="availability">
+              <span class="availability-dot"></span>
+              <span id="heroBadgeText">AVAILABLE FOR FREELANCE WORK</span>
+            </div>
+
+            <h1 id="heroTitle">ياسين<br />السيد</h1>
+            <div class="hero-subtitle" id="heroSubtitle">Full Stack Web &amp; Mobile App Developer · Egypt</div>
+            <p class="hero-bio" id="heroBio">
+              I build websites, web applications, backend systems, and cross-platform mobile apps — taking projects from an initial idea to a clean, fast, and reliable live product.
+            </p>
+
+            <div class="hero-cta">
+              <a href="https://wa.me/201275846608" id="heroWhatsappBtn" target="_blank" rel="noopener" class="btn btn-green">Chat on WhatsApp →</a>
+              <a href="#contact" class="btn btn-outline">Get in touch</a>
+            </div>
+
+            <div class="hero-meta">
+              <div class="meta-item">
+                <span class="meta-label">Based in</span>
+                <span class="meta-val" id="metaLocation">Egypt</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Build with</span>
+                <span class="meta-val" id="metaStack">React · Next.js · Node.js · Python · Go · Flutter</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Status</span>
+                <span class="meta-val" id="metaStatus">Available for freelance projects</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-portrait-col">
+            <div class="hero-portrait-card">
+              <div class="float-badge badge-code" id="badgeCode">&lt;/&gt; clean code</div>
+              <div class="float-badge badge-stack" id="badgeStack">React · Node</div>
+              <div class="float-badge badge-exp" id="badgeExp"><span class="badge-dot"></span>4 years · Full Stack</div>
+
+              <div class="portrait-frame">
+                <img
+                  id="heroPortraitImg"
+                  src="https://files.catbox.moe/i4gulg.jpg"
+                  alt="ياسين السيد"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Code Window -->
+    <div class="container code-section" id="codeSection">
+      <div class="code-box">
+        <div class="code-bar">
+          <div class="window-dots"><span></span><span></span><span></span></div>
+          <div class="file-name" id="codeFileName">yassin-elsayed.js</div>
+          <div></div>
+        </div>
+        <div class="code-body" id="codeOutput"><span class="cursor"></span></div>
+      </div>
+    </div>
+
+    <!-- 01 · About Me -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">01 · WHO I AM</div>
+          <h2>About me</h2>
+          <p>Who I am, how I work, and the technologies I build with.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Who I am</h3>
+            <p id="aboutP1">
+              I'm ياسين السيد, a Full Stack Web and Mobile Application Developer based in Egypt. I build responsive web platforms, backend APIs, server-side systems, and mobile apps for Android and iOS.
+            </p>
+            <p id="aboutP2">
+              I focus on writing clean, structured code across front-end interfaces, back-end servers, and mobile frameworks so every product runs smoothly and stays easy to maintain.
+            </p>
+            <p id="aboutP3">
+              I'm available for freelance work. I work in clear, practical steps: define the requirements, build the interface and backend logic, test across devices, and deliver a complete working product.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>What I build with</h3>
+            <p>The languages and frameworks I use across web, backend, systems, and mobile apps.</p>
+
+            <div class="stack-group-label">Web &amp; Frontend</div>
+            <div class="pills">
+              <span class="pill">HTML</span>
+              <span class="pill">CSS</span>
+              <span class="pill">JavaScript</span>
+              <span class="pill">React</span>
+              <span class="pill">Next.js</span>
+              <span class="pill">Node.js</span>
+            </div>
+
+            <div class="stack-group-label">Backend, Servers &amp; Systems</div>
+            <div class="pills">
+              <span class="pill">Python</span>
+              <span class="pill">PHP</span>
+              <span class="pill">Java</span>
+              <span class="pill">Go</span>
+              <span class="pill">SQL / Servers</span>
+              <span class="pill">C</span>
+              <span class="pill">C++</span>
+              <span class="pill">C#</span>
+            </div>
+
+            <div class="stack-group-label">Mobile Apps</div>
+            <div class="pills">
+              <span class="pill">Flutter</span>
+              <span class="pill">React Native</span>
+              <span class="pill">Dart</span>
+              <span class="pill">Java (Android)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Projects Section -->
+    <section class="section" id="projectsSection" style="display:none;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">PORTFOLIO · SELECTED WORK</div>
+          <h2>Projects</h2>
+          <p>Selected builds and live work.</p>
+        </div>
+        <div class="grid-3" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">SERVICES · WHAT I OFFER</div>
+          <h2>Services</h2>
+          <p>Small, clearly scoped work I can take on now.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="service-num">01</span>
+            <h3>Website or web app</h3>
+            <p>Fast, responsive websites and modern web applications built with HTML, CSS, JavaScript, React, and Next.js.</p>
+          </div>
+
+          <div class="card">
+            <span class="service-num">02</span>
+            <h3>Mobile app development</h3>
+            <p>Cross-platform Android &amp; iOS apps built with Flutter, Dart, and React Native with smooth UI and API integration.</p>
+          </div>
+
+          <div class="card">
+            <span class="service-num">03</span>
+            <h3>Backend, APIs &amp; fixes</h3>
+            <p>Server-side logic, databases, REST APIs in Node.js, Python, PHP, Java, or Go — plus fixing bugs in existing codebases.</p>
+          </div>
+        </div>
+
+        <div class="notice-box">
+          <div class="notice-title">Before you hire me</div>
+          <div class="notice-text">
+            I keep communication direct and transparent. Before starting any project, we agree on exact features, timeline, and delivery steps so you know what you are getting from day one.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">TOOLKIT</div>
+          <h2>Skills</h2>
+          <p>What I build with across web, servers, systems, and mobile.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="skill-row">
+            <h3>Front end</h3>
+            <p>HTML, CSS, JavaScript, React, and Next.js — responsive layouts and fast user interfaces.</p>
+          </div>
+
+          <div class="skill-row">
+            <h3>Back end</h3>
+            <p>Node.js, Python, PHP, Java, and Go — APIs, authentication, server logic, and database queries.</p>
+          </div>
+
+          <div class="skill-row">
+            <h3>Mobile apps</h3>
+            <p>Flutter, Dart, React Native, and Java — cross-platform and native mobile experiences.</p>
+          </div>
+
+          <div class="skill-row">
+            <h3>Systems</h3>
+            <p>C, C++, and C# — core programming, algorithms, and desktop/system-level software.</p>
+          </div>
+
+          <div class="skill-row">
+            <h3>Databases</h3>
+            <p>SQL and server database structuring, queries, indexing, and data management.</p>
+          </div>
+
+          <div class="skill-row">
+            <h3>Full delivery</h3>
+            <p>Taking projects from UI design and backend setup to live hosting and production handover.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section class="section" id="certificates">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">CREDENTIALS</div>
+          <h2>Certificates</h2>
+          <p>Supporting coursework and technical foundations.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="cert-card">
+            <div>
+              <h3>Full Stack Web &amp; App Development</h3>
+              <p>Frontend, Backend Servers &amp; Cross-Platform Mobile</p>
+            </div>
+            <span class="completed-pill">COMPLETED</span>
+          </div>
+
+          <div class="cert-card">
+            <div>
+              <h3>Software Engineering &amp; Programming</h3>
+              <p>C, C++, C#, Java, Python &amp; Data Structures</p>
+            </div>
+            <span class="completed-pill">COMPLETED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-wrap">
+          <div class="section-kicker">SAY HELLO</div>
+          <h2>Get in touch</h2>
+          <p>
+            WhatsApp is the fastest way to reach me. Send me what you want to build and I'll reply with the plan and timeline.
+          </p>
+
+          <div class="contact-actions" id="contactActions">
+            <a href="https://wa.me/201275846608" id="contactWhatsappLink" target="_blank" rel="noopener" class="btn btn-green">Chat on WhatsApp →</a>
+          </div>
+
+          <p class="call-text">WhatsApp number: <a href="https://wa.me/201275846608" id="contactPhoneText" target="_blank" rel="noopener">+20 12 75846608</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div id="footerBrand">ياسين السيد · Full Stack Web &amp; App Developer</div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#admin" id="footerAdminLink">Admin</a>
+        <a href="#">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin Modal -->
+  <div class="admin-backdrop" id="adminBackdrop" aria-hidden="true">
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+      <div class="admin-header">
+        <div>
+          <h3>Admin Panel — لوحة التحكم</h3>
+          <span style="font-size:12.5px;color:var(--text-muted);">تعديل الاسم، الصورة، الأغنية، الروابط، والمشاريع</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="closeAdminBtn">✕ إغلاق</button>
+      </div>
+
+      <!-- Login Gate -->
+      <div class="admin-body" id="adminLoginPane">
+        <div style="max-width:380px;margin:28px auto;text-align:center;">
+          <h4 style="font-size:18px;font-weight:700;margin-bottom:8px;">دخول لوحة الأدمن</h4>
+          <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px;">الرقم السري الافتراضي: <strong>admin123</strong></p>
+          <div class="form-group">
+            <input type="password" id="adminPassInput" class="form-control" placeholder="أدخل كلمة المرور" />
+          </div>
+          <button type="button" class="btn btn-green" style="width:100%;" id="adminLoginSubmit">دخول</button>
+          <p id="adminLoginError" style="color:#dc2626;font-size:13px;margin-top:10px;display:none;">كلمة المرور غير صحيحة</p>
+        </div>
+      </div>
+
+      <!-- Main Admin Dashboard -->
+      <div class="admin-body" id="adminDashboardPane" style="display:none;">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab active" data-tab="tabProfile">الاسم والبيانات</button>
+          <button type="button" class="admin-tab" data-tab="tabMedia">الصورة والأغنية</button>
+          <button type="button" class="admin-tab" data-tab="tabLinks">الروابط والواتساب</button>
+          <button type="button" class="admin-tab" data-tab="tabProjects">المشاريع</button>
+          <button type="button" class="admin-tab" data-tab="tabExport">تصدير / حفظ GitHub</button>
+        </div>
+
+        <!-- Tab 1: Profile -->
+        <div class="admin-pane active" id="tabProfile">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inpName">الاسم (يظهر في الموقع)</label>
+              <input type="text" id="inpName" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="inpSubtitle">المسمى الوظيفي والبلد</label>
+              <input type="text" id="inpSubtitle" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="inpLocation">المكان (Based in)</label>
+              <input type="text" id="inpLocation" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="inpStatus">الحالة (Status)</label>
+              <input type="text" id="inpStatus" class="form-control" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inpBio">النبذة التعريفية (Hero Bio)</label>
+            <textarea id="inpBio" class="form-control"></textarea>
+          </div>
+
+          <div class="check-row">
+            <label><input type="checkbox" id="chkBadgeCode" /> شارة &lt;/&gt; clean code</label>
+            <label><input type="checkbox" id="chkBadgeStack" /> شارة React · Node</label>
+            <label><input type="checkbox" id="chkBadgeExp" /> شارة 4 years · Full Stack</label>
+          </div>
+
+          <button type="button" class="btn btn-green btn-sm" id="saveProfileBtn">حفظ بيانات الاسم</button>
+        </div>
+
+        <!-- Tab 2: Media (Image & Audio) -->
+        <div class="admin-pane" id="tabMedia">
+          <div class="form-group">
+            <label for="inpImageUrl">رابط الصورة الشخصية (Image URL)</label>
+            <input type="url" id="inpImageUrl" class="form-control" placeholder="https://files.catbox.moe/i4gulg.jpg" />
+          </div>
+
+          <div class="form-group">
+            <label for="inpAudioUrl">رابط الأغنية / الصوت (Audio URL)</label>
+            <input type="url" id="inpAudioUrl" class="form-control" placeholder="https://files.catbox.moe/yvqnft.mp3" />
+          </div>
+
+          <button type="button" class="btn btn-green btn-sm" id="saveMediaBtn">حفظ الصورة والأغنية</button>
+        </div>
+
+        <!-- Tab 3: Links & WhatsApp -->
+        <div class="admin-pane" id="tabLinks">
+          <div class="form-group">
+            <label for="inpWhatsapp">رقم الواتساب</label>
+            <input type="text" id="inpWhatsapp" class="form-control" placeholder="+20 12 75846608" />
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+          <strong style="display:block;margin-bottom:10px;font-size:14px;">روابط إضافية (اختياري)</strong>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inpExtraLabel">اسم الزرار (مثلاً Telegram أو GitHub)</label>
+              <input type="text" id="inpExtraLabel" class="form-control" placeholder="GitHub" />
+            </div>
+            <div class="form-group">
+              <label for="inpExtraUrl">الرابط (URL)</label>
+              <input type="url" id="inpExtraUrl" class="form-control" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+            <button type="button" class="btn btn-dark btn-sm" id="addExtraLinkBtn">+ إضافة رابط</button>
+            <button type="button" class="btn btn-green btn-sm" id="saveWhatsappBtn">حفظ رقم الواتساب</button>
+          </div>
+
+          <div id="extraLinksList"></div>
+        </div>
+
+        <!-- Tab 4: Projects -->
+        <div class="admin-pane" id="tabProjects">
+          <div class="check-row">
+            <label>
+              <input type="checkbox" id="chkShowProjects" />
+              إظهار قسم المشاريع (Projects) في الصفحة الرئيسية
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="inpProjTitle">اسم المشروع</label>
+              <input type="text" id="inpProjTitle" class="form-control" placeholder="E-Commerce Platform" />
+            </div>
+            <div class="form-group">
+              <label for="inpProjTag">التقنيات / التصنيف</label>
+              <input type="text" id="inpProjTag" class="form-control" placeholder="React · Node.js" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inpProjDesc">وصف المشروع</label>
+            <textarea id="inpProjDesc" class="form-control" placeholder="وصف مختصر للمشروع..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="inpProjUrl">رابط المشروع (اختياري)</label>
+            <input type="url" id="inpProjUrl" class="form-control" placeholder="https://..." />
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
+            <button type="button" class="btn btn-green btn-sm" id="saveProjectBtn">+ إضافة / حفظ المشروع</button>
+            <button type="button" class="btn btn-outline btn-sm" id="cancelEditProjBtn" style="display:none;">إلغاء التعديل</button>
+          </div>
+
+          <div id="adminProjectsList"></div>
+        </div>
+
+        <!-- Tab 5: Export / GitHub -->
+        <div class="admin-pane" id="tabExport">
+          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;line-height:1.65;">
+            التعديلات محفوظة تلقائياً في متصفحك. لرفع التعديلات لجميع الزوار على <strong>GitHub</strong>: انسخ الكود المحدث أدناه والصقه في ملف <code>index.html</code> داخل المستودع، أو ارفع التحديث مباشرة عبر GitHub API.
+          </p>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="btn btn-dark btn-sm" id="copyUpdatedHtmlBtn">نسخ كود index.html المحدث</button>
+            <button type="button" class="btn btn-outline btn-sm" id="downloadHtmlBtn">تحميل ملف index.html</button>
+            <button type="button" class="btn btn-danger btn-sm" id="resetDefaultBtn">استعادة الإعدادات الافتراضية</button>
+          </div>
+
+          <div class="form-group">
+            <label for="exportHtmlArea">كود index.html المحدث (يُحدَّث تلقائياً)</label>
+            <textarea id="exportHtmlArea" class="form-control" style="min-height:140px;font-family:'JetBrains Mono',monospace;font-size:12px;" readonly></textarea>
+          </div>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+          <strong style="display:block;margin-bottom:10px;font-size:14px;">رفع مباشر إلى GitHub (اختياري)</strong>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ghOwner">اسم المستخدم (GitHub Username)</label>
+              <input type="text" id="ghOwner" class="form-control" placeholder="njgkfmfkkmfm-ai" />
+            </div>
+            <div class="form-group">
+              <label for="ghRepo">اسم المستودع (Repository Name)</label>
+              <input type="text" id="ghRepo" class="form-control" placeholder="deasa-" />
+            </div>
+            <div class="form-group">
+              <label for="ghBranch">الفرع (Branch)</label>
+              <input type="text" id="ghBranch" class="form-control" value="main" />
+            </div>
+            <div class="form-group">
+              <label for="ghToken">GitHub Personal Access Token</label>
+              <input type="password" id="ghToken" class="form-control" placeholder="ghp_..." />
+            </div>
+          </div>
+          <button type="button" class="btn btn-green btn-sm" id="pushGithubBtn">رفع index.html إلى GitHub الآن</button>
+        </div>
+      </div>
+
+      <div class="admin-footer">
+        <span class="admin-status" id="adminStatusMsg">جاهز للتعديل</span>
+        <button type="button" class="btn btn-outline btn-sm" id="lockAdminBtn">قفل اللوحة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "yassin_portfolio_admin_v1";
+    const ADMIN_PASS = "admin123";
+
+    const DEFAULT_STATE = {
+      name: "ياسين السيد",
+      subtitle: "Full Stack Web & Mobile App Developer · Egypt",
+      bio: "I build websites, web applications, backend systems, and cross-platform mobile apps — taking projects from an initial idea to a clean, fast, and reliable live product.",
+      location: "Egypt",
+      stack: "React · Next.js · Node.js · Python · Go · Flutter",
+      status: "Available for freelance projects",
+      whatsapp: "+20 12 75846608",
+      imageUrl: "https://files.catbox.moe/i4gulg.jpg",
+      audioUrl: "https://files.catbox.moe/yvqnft.mp3",
+      badges: {
+        code: true,
+        stack: true,
+        exp: true
+      },
+      showProjects: false,
+      projects: [],
+      extraLinks: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          badges: {
+            ...DEFAULT_STATE.badges,
+            ...(parsed.badges || {})
+          },
+          projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+          extraLinks: Array.isArray(parsed.extraLinks) ? parsed.extraLinks : []
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    let editingProjectId = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderPortfolio();
+      refreshExportBox();
+      setAdminStatus("تم حفظ التعديلات بنجاح");
+    }
+
+    function setAdminStatus(msg) {
+      const el = document.getElementById("adminStatusMsg");
+      if (el) el.textContent = msg;
+    }
+
+    function normalizeWaNumber(num) {
+      const digits = (num || "").replace(/\D+/g, "");
+      if (!digits) return "201275846608";
+      if (digits.startsWith("0")) return "20" + digits.slice(1);
+      return digits;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPortfolio() {
+      document.title = `${state.name} — Full Stack Web & App Developer`;
+      document.getElementById("navBrandName").textContent = state.name;
+
+      const nameParts = state.name.trim().split(/\s+/);
+      if (nameParts.length >= 2) {
+        const first = nameParts.shift();
+        const rest = nameParts.join(" ");
+        document.getElementById("heroTitle").innerHTML = `${escapeHtml(first)}<br />${escapeHtml(rest)}`;
+      } else {
+        document.getElementById("heroTitle").textContent = state.name;
+      }
+
+      document.getElementById("heroSubtitle").textContent = state.subtitle;
+      document.getElementById("heroBio").textContent = state.bio;
+      document.getElementById("metaLocation").textContent = state.location;
+      document.getElementById("metaStack").textContent = state.stack;
+      document.getElementById("metaStatus").textContent = state.status;
+
+      document.getElementById("aboutP1").textContent =
+        `I'm ${state.name}, a Full Stack Web and Mobile Application Developer based in ${state.location}. I build responsive web platforms, backend APIs, server-side systems, and mobile apps for Android and iOS.`;
+
+      const waClean = normalizeWaNumber(state.whatsapp);
+      const waHref = `https://wa.me/${waClean}`;
+      document.getElementById("heroWhatsappBtn").href = waHref;
+      document.getElementById("contactWhatsappLink").href = waHref;
+      document.getElementById("contactPhoneText").href = waHref;
+      document.getElementById("contactPhoneText").textContent = state.whatsapp || "+20 12 75846608";
+
+      const imgEl = document.getElementById("heroPortraitImg");
+      imgEl.src = state.imageUrl || DEFAULT_STATE.imageUrl;
+      imgEl.alt = state.name;
+
+      const audioEl = document.getElementById("bgMusic");
+      const newAudio = state.audioUrl || DEFAULT_STATE.audioUrl;
+      if (newAudio && audioEl.getAttribute("src") !== newAudio) {
+        const wasPlaying = !audioEl.paused;
+        audioEl.src = newAudio;
+        if (wasPlaying) audioEl.play().catch(() => {});
+      }
+
+      document.getElementById("badgeCode").classList.toggle("hidden-badge", !state.badges.code);
+      document.getElementById("badgeStack").classList.toggle("hidden-badge", !state.badges.stack);
+      document.getElementById("badgeExp").classList.toggle("hidden-badge", !state.badges.exp);
+
+      const contactActions = document.getElementById("contactActions");
+      contactActions.innerHTML = `<a href="${escapeHtml(waHref)}" id="contactWhatsappLink" target="_blank" rel="noopener" class="btn btn-green">Chat on WhatsApp →</a>`;
+      state.extraLinks.forEach((item) => {
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.className = "btn btn-outline";
+        a.textContent = item.label;
+        contactActions.appendChild(a);
+      });
+
+      const projSection = document.getElementById("projectsSection");
+      const navProjLink = document.getElementById("navProjectsLink");
+      const projGrid = document.getElementById("projectsGrid");
+      const shouldShowProj = Boolean(state.showProjects && state.projects.length > 0);
+      projSection.style.display = shouldShowProj ? "block" : "none";
+      navProjLink.style.display = shouldShowProj ? "inline" : "none";
+
+      projGrid.innerHTML = "";
+      state.projects.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "project-card";
+        card.innerHTML = `
+          <div>
+            ${p.tag ? `<span class="project-meta-tag">${escapeHtml(p.tag)}</span>` : ""}
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.desc)}</p>
+          </div>
+          ${p.url ? `<a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" class="project-link-btn">Open project →</a>` : ""}
+        `;
+        projGrid.appendChild(card);
+      });
+
+      document.getElementById("footerBrand").textContent = `${state.name} · Full Stack Web & App Developer`;
+    }
+
+    function fillAdminInputs() {
+      document.getElementById("inpName").value = state.name;
+      document.getElementById("inpSubtitle").value = state.subtitle;
+      document.getElementById("inpLocation").value = state.location;
+      document.getElementById("inpStatus").value = state.status;
+      document.getElementById("inpBio").value = state.bio;
+
+      document.getElementById("chkBadgeCode").checked = Boolean(state.badges.code);
+      document.getElementById("chkBadgeStack").checked = Boolean(state.badges.stack);
+      document.getElementById("chkBadgeExp").checked = Boolean(state.badges.exp);
+
+      document.getElementById("inpImageUrl").value = state.imageUrl;
+      document.getElementById("inpAudioUrl").value = state.audioUrl;
+      document.getElementById("inpWhatsapp").value = state.whatsapp;
+      document.getElementById("chkShowProjects").checked = Boolean(state.showProjects);
+
+      renderAdminExtraLinks();
+      renderAdminProjects();
+      refreshExportBox();
+    }
+
+    function renderAdminExtraLinks() {
+      const box = document.getElementById("extraLinksList");
+      if (!state.extraLinks.length) {
+        box.innerHTML = `<p style="font-size:13px;color:var(--text-muted);">لا توجد روابط إضافية حالياً (واتساب فقط).</p>`;
+        return;
+      }
+      box.innerHTML = state.extraLinks.map((lnk, idx) => `
+        <div class="admin-list-item">
+          <div>
+            <strong>${escapeHtml(lnk.label)}</strong>
+            <span>${escapeHtml(lnk.url)}</span>
+          </div>
+          <div class="admin-item-actions">
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteExtraLink(${idx})">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.deleteExtraLink = function(idx) {
+      state.extraLinks.splice(idx, 1);
+      saveState();
+      renderAdminExtraLinks();
+    };
+
+    function renderAdminProjects() {
+      const box = document.getElementById("adminProjectsList");
+      if (!state.projects.length) {
+        box.innerHTML = `<p style="font-size:13px;color:var(--text-muted);">لا توجد مشاريع مضافة حالياً.</p>`;
+        return;
+      }
+      box.innerHTML = state.projects.map((p) => `
+        <div class="admin-list-item">
+          <div>
+            <strong>${escapeHtml(p.title)}</strong>
+            <span>${escapeHtml(p.tag || "")} ${p.url ? "· " + escapeHtml(p.url) : ""}</span>
+          </div>
+          <div class="admin-item-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editProject('${p.id}')">تعديل</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteProject('${p.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.editProject = function(id) {
+      const proj = state.projects.find((item) => item.id === id);
+      if (!proj) return;
+      editingProjectId = id;
+      document.getElementById("inpProjTitle").value = proj.title;
+      document.getElementById("inpProjTag").value = proj.tag || "";
+      document.getElementById("inpProjDesc").value = proj.desc || "";
+      document.getElementById("inpProjUrl").value = proj.url || "";
+      document.getElementById("saveProjectBtn").textContent = "تحديث المشروع";
+      document.getElementById("cancelEditProjBtn").style.display = "inline-flex";
+    };
+
+    window.deleteProject = function(id) {
+      state.projects = state.projects.filter((item) => item.id !== id);
+      if (state.projects.length === 0) {
+        state.showProjects = false;
+        document.getElementById("chkShowProjects").checked = false;
+      }
+      saveState();
+      renderAdminProjects();
+    };
+
+    function buildUpdatedHtmlSource() {
+      const clone = document.documentElement.cloneNode(true);
+      const backdrop = clone.querySelector("#adminBackdrop");
+      if (backdrop) backdrop.classList.remove("open");
+      const loginPane = clone.querySelector("#adminLoginPane");
+      const dashPane = clone.querySelector("#adminDashboardPane");
+      if (loginPane) loginPane.style.display = "block";
+      if (dashPane) dashPane.style.display = "none";
+      const exportArea = clone.querySelector("#exportHtmlArea");
+      if (exportArea) exportArea.textContent = "";
+
+      const bootScript = clone.createElement("script");
+      bootScript.textContent = `localStorage.setItem(${JSON.stringify(STORAGE_KEY)}, ${JSON.stringify(JSON.stringify(state))});`;
+      clone.querySelector("body").appendChild(bootScript);
+
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+
+    function refreshExportBox() {
+      const area = document.getElementById("exportHtmlArea");
+      if (area) area.value = buildUpdatedHtmlSource();
+    }
+
+    // Modal & Auth Logic
+    const adminBackdrop = document.getElementById("adminBackdrop");
+    const adminLoginPane = document.getElementById("adminLoginPane");
+    const adminDashboardPane = document.getElementById("adminDashboardPane");
+
+    function openAdminModal() {
+      adminBackdrop.classList.add("open");
+      adminBackdrop.setAttribute("aria-hidden", "false");
+      if (sessionStorage.getItem("yassin_admin_authed") === "1") {
+        adminLoginPane.style.display = "none";
+        adminDashboardPane.style.display = "block";
+        fillAdminInputs();
+      } else {
+        adminLoginPane.style.display = "block";
+        adminDashboardPane.style.display = "none";
+      }
+    }
+
+    function closeAdminModal() {
+      adminBackdrop.classList.remove("open");
+      adminBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("openAdminBtn").addEventListener("click", openAdminModal);
+    document.getElementById("footerAdminLink").addEventListener("click", (e) => {
+      e.preventDefault();
+      openAdminModal();
+    });
+    document.getElementById("closeAdminBtn").addEventListener("click", closeAdminModal);
+    adminBackdrop.addEventListener("click", (e) => {
+      if (e.target === adminBackdrop) closeAdminModal();
+    });
+
+    if (window.location.hash === "#admin") {
+      setTimeout(openAdminModal, 120);
+    }
+
+    document.getElementById("adminLoginSubmit").addEventListener("click", () => {
+      const pass = document.getElementById("adminPassInput").value.trim();
+      const errEl = document.getElementById("adminLoginError");
+      if (pass === ADMIN_PASS) {
+        sessionStorage.setItem("yassin_admin_authed", "1");
+        errEl.style.display = "none";
+        adminLoginPane.style.display = "none";
+        adminDashboardPane.style.display = "block";
+        fillAdminInputs();
+      } else {
+        errEl.style.display = "block";
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("yassin_admin_authed");
+      document.getElementById("adminPassInput").value = "";
+      adminDashboardPane.style.display = "none";
+      adminLoginPane.style.display = "block";
+    });
+
+    // Tabs switching
+    document.querySelectorAll(".admin-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".admin-pane").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.tab).classList.add("active");
+        if (tab.dataset.tab === "tabExport") refreshExportBox();
+      });
+    });
+
+    // Save Profile
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      state.name = document.getElementById("inpName").value.trim() || DEFAULT_STATE.name;
+      state.subtitle = document.getElementById("inpSubtitle").value.trim() || DEFAULT_STATE.subtitle;
+      state.location = document.getElementById("inpLocation").value.trim() || DEFAULT_STATE.location;
+      state.status = document.getElementById("inpStatus").value.trim() || DEFAULT_STATE.status;
+      state.bio = document.getElementById("inpBio").value.trim() || DEFAULT_STATE.bio;
+      state.badges.code = document.getElementById("chkBadgeCode").checked;
+      state.badges.stack = document.getElementById("chkBadgeStack").checked;
+      state.badges.exp = document.getElementById("chkBadgeExp").checked;
+      saveState();
+    });
+
+    // Save Media
+    document.getElementById("saveMediaBtn").addEventListener("click", () => {
+      const imgVal = document.getElementById("inpImageUrl").value.trim();
+      const audVal = document.getElementById("inpAudioUrl").value.trim();
+      state.imageUrl = imgVal || DEFAULT_STATE.imageUrl;
+      state.audioUrl = audVal || DEFAULT_STATE.audioUrl;
+      saveState();
+    });
+
+    // Save WhatsApp & Extra Links
+    document.getElementById("saveWhatsappBtn").addEventListener("click", () => {
+      state.whatsapp = document.getElementById("inpWhatsapp").value.trim() || "+20 12 75846608";
+      saveState();
+    });
+
+    document.getElementById("addExtraLinkBtn").addEventListener("click", () => {
+      const label = document.getElementById("inpExtraLabel").value.trim();
+      const url = document.getElementById("inpExtraUrl").value.trim();
+      if (!label || !url) {
+        setAdminStatus("اكتب اسم الرابط والرابط أولاً");
+        return;
+      }
+      state.extraLinks.push({ label, url });
+      document.getElementById("inpExtraLabel").value = "";
+      document.getElementById("inpExtraUrl").value = "";
+      saveState();
+      renderAdminExtraLinks();
+    });
+
+    // Projects Toggle & CRUD
+    document.getElementById("chkShowProjects").addEventListener("change", (e) => {
+      state.showProjects = e.target.checked;
+      saveState();
+    });
+
+    function resetProjectForm() {
+      editingProjectId = null;
+      document.getElementById("inpProjTitle").value = "";
+      document.getElementById("inpProjTag").value = "";
+      document.getElementById("inpProjDesc").value = "";
+      document.getElementById("inpProjUrl").value = "";
+      document.getElementById("saveProjectBtn").textContent = "+ إضافة / حفظ المشروع";
+      document.getElementById("cancelEditProjBtn").style.display = "none";
+    }
+
+    document.getElementById("cancelEditProjBtn").addEventListener("click", resetProjectForm);
+
+    document.getElementById("saveProjectBtn").addEventListener("click", () => {
+      const title = document.getElementById("inpProjTitle").value.trim();
+      const tag = document.getElementById("inpProjTag").value.trim();
+      const desc = document.getElementById("inpProjDesc").value.trim();
+      const url = document.getElementById("inpProjUrl").value.trim();
+      if (!title) {
+        setAdminStatus("اكتب اسم المشروع أولاً");
+        return;
+      }
+
+      if (editingProjectId) {
+        state.projects = state.projects.map((p) =>
+          p.id === editingProjectId ? { ...p, title, tag, desc, url } : p
+        );
+      } else {
+        state.projects.push({
+          id: "proj_" + Date.now(),
+          title,
+          tag,
+          desc,
+          url
+        });
+      }
+
+      state.showProjects = true;
+      document.getElementById("chkShowProjects").checked = true;
+      saveState();
+      renderAdminProjects();
+      resetProjectForm();
+    });
+
+    // Export / Download / Reset / GitHub Push
+    document.getElementById("copyUpdatedHtmlBtn").addEventListener("click", async () => {
+      const content = buildUpdatedHtmlSource();
+      try {
+        await navigator.clipboard.writeText(content);
+        setAdminStatus("تم نسخ كود index.html المحدث");
+      } catch (e) {
+        document.getElementById("exportHtmlArea").select();
+        setAdminStatus("حدد الكود وانسخه يدوياً");
+      }
+    });
+
+    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+      const blob = new Blob([buildUpdatedHtmlSource()], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      setAdminStatus("تم تحميل ملف index.html");
+    });
+
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      fillAdminInputs();
+    });
+
+    document.getElementById("pushGithubBtn").addEventListener("click", async () => {
+      const owner = document.getElementById("ghOwner").value.trim();
+      const repo = document.getElementById("ghRepo").value.trim();
+      const branch = document.getElementById("ghBranch").value.trim() || "main";
+      const token = document.getElementById("ghToken").value.trim();
+
+      if (!owner || !repo || !token) {
+        setAdminStatus("أدخل اسم المستخدم والمستودع والتوكن أولاً");
+        return;
+      }
+
+      setAdminStatus("جاري الرفع إلى GitHub...");
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/index.html`;
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+
+        const utf8Bytes = new TextEncoder().encode(buildUpdatedHtmlSource());
+        let binary = "";
+        utf8Bytes.forEach((b) => { binary += String.fromCharCode(b); });
+        const base64Content = btoa(binary);
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Update portfolio via Admin Panel",
+            content: base64Content,
+            branch,
+            ...(sha ? { sha } : {})
+          })
+        });
+
+        if (putRes.ok) {
+          setAdminStatus("تم رفع التحديث إلى GitHub بنجاح");
+        } else {
+          const errData = await putRes.json().catch(() => ({}));
+          setAdminStatus("فشل الرفع: " + (errData.message || putRes.status));
+        }
+      } catch (err) {
+        setAdminStatus("حدث خطأ أثناء الاتصال بـ GitHub");
+      }
+    });
+
+    renderPortfolio();
+
+    // Mobile Menu
+    const mobileBtn = document.getElementById("mobileBtn");
+    const navLinks = document.getElementById("navLinks");
+    mobileBtn.addEventListener("click", () => navLinks.classList.toggle("active"));
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("active")));
+
+    // Background Music Autoplay + Button Control
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicLabel = document.getElementById("musicLabel");
+    let userPaused = false;
+
+    function updateMusicUI(isPlaying) {
+      if (isPlaying) {
+        musicToggle.classList.add("playing");
+        musicLabel.textContent = "Playing";
+      } else {
+        musicToggle.classList.remove("playing");
+        musicLabel.textContent = "Play / Auto";
+      }
+    }
+
+    async function tryAutoPlay() {
+      if (userPaused || !bgMusic.getAttribute("src")) return;
+      try {
+        bgMusic.muted = false;
+        await bgMusic.play();
+        updateMusicUI(true);
+      } catch (err) {
+        updateMusicUI(false);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", tryAutoPlay);
+    window.addEventListener("load", tryAutoPlay);
+
+    const events = ["click", "touchstart", "pointerdown", "scroll", "keydown"];
+    function onFirstInteraction() {
+      if (!userPaused && bgMusic.paused && bgMusic.getAttribute("src")) {
+        tryAutoPlay();
+      }
+      if (!bgMusic.paused || userPaused) {
+        events.forEach(ev => window.removeEventListener(ev, onFirstInteraction));
+      }
+    }
+    events.forEach(ev => window.addEventListener(ev, onFirstInteraction, { passive: true }));
+
+    musicToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!bgMusic.getAttribute("src")) return;
+      if (bgMusic.paused) {
+        userPaused = false;
+        tryAutoPlay();
+      } else {
+        userPaused = true;
+        bgMusic.pause();
+        updateMusicUI(false);
+      }
+    });
+
+    bgMusic.addEventListener("play", () => updateMusicUI(true));
+    bgMusic.addEventListener("pause", () => updateMusicUI(false));
+
+    // Typewriter Code Animation
+    const codeTokens = [
+      { cls: "tok-kw", text: "const" },
+      { cls: "", text: " " },
+      { cls: "tok-var", text: "developer" },
+      { cls: "", text: " = {\n  " },
+      { cls: "tok-key", text: "name" },
+      { cls: "", text: ": " },
+      { cls: "tok-str", text: `"${state.name}"` },
+      { cls: "", text: ",\n  " },
+      { cls: "tok-key", text: "role" },
+      { cls: "", text: ": " },
+      { cls: "tok-str", text: '"Full Stack Web & App Developer"' },
+      { cls: "", text: ",\n  " },
+      { cls: "tok-key", text: "web" },
+      { cls: "", text: ": [" },
+      { cls: "tok-str", text: '"HTML"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"CSS"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"JS"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"React"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"Next.js"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"Node.js"' },
+      { cls: "", text: "],\n  " },
+      { cls: "tok-key", text: "backend" },
+      { cls: "", text: ": [" },
+      { cls: "tok-str", text: '"Python"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"PHP"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"Java"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"Go"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"SQL"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"C/C++/C#"' },
+      { cls: "", text: "],\n  " },
+      { cls: "tok-key", text: "mobile" },
+      { cls: "", text: ": [" },
+      { cls: "tok-str", text: '"Flutter"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"React Native"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"Dart"' }, { cls: "", text: ", " },
+      { cls: "tok-str", text: '"Java"' },
+      { cls: "", text: "],\n  " },
+      { cls: "tok-key", text: "whatsapp" },
+      { cls: "", text: ": " },
+      { cls: "tok-str", text: `"${state.whatsapp}"` },
+      { cls: "", text: "\n};\n\n" },
+      { cls: "tok-kw", text: "export default" },
+      { cls: "", text: " " },
+      { cls: "tok-var", text: "developer" },
+      { cls: "", text: ";" }
+    ];
+
+    const codeOutput = document.getElementById("codeOutput");
+    let hasTyped = false;
+
+    function startTyping() {
+      if (hasTyped) return;
+      hasTyped = true;
+
+      let tokenIndex = 0;
+      let charIndex = 0;
+      let htmlBuffer = "";
+
+      function step() {
+        if (tokenIndex >= codeTokens.length) {
+          codeOutput.innerHTML = htmlBuffer + '<span class="cursor"></span>';
+          return;
+        }
+
+        const current = codeTokens[tokenIndex];
+        charIndex++;
+
+        const slice = current.text
+          .slice(0, charIndex)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+
+        const currentHtml = current.cls
+          ? `<span class="${current.cls}">${slice}</span>`
+          : slice;
+
+        codeOutput.innerHTML = htmlBuffer + currentHtml + '<span class="cursor"></span>';
+
+        if (charIndex >= current.text.length) {
+          htmlBuffer += currentHtml;
+          tokenIndex++;
+          charIndex = 0;
+        }
+
+        setTimeout(step, 18);
+      }
+
+      step();
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            startTyping();
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(document.getElementById("codeSection"));
+  </script>
+</body>
+</html>
